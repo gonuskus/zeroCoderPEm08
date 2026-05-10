@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мониторинг конкурентов</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">CompetitorAI</div>
+      <button class="nav active" data-tab="text">Анализ текста</button>
+      <button class="nav" data-tab="image">Анализ изображений</button>
+      <button class="nav" data-tab="parse">Парсинг сайта</button>
+      <button class="nav" data-tab="history">История</button>
+      <div class="status"><span></span> Система активна</div>
+    </aside>
+
+    <main class="main">
+      <header>
+        <h1>Мониторинг конкурентов</h1>
+        <p>Мультимодальный AI-ассистент для анализа конкурентной среды</p>
+      </header>
+
+      <section id="text-tab" class="tab active">
+        <div class="card">
+          <h2>Анализ текста конкурента</h2>
+          <p>Вставьте текст с сайта, рекламы или описания продукта.</p>
+          <textarea id="text-input" rows="9" placeholder="Вставьте текст конкурента для анализа..."></textarea>
+          <button id="text-btn" class="primary">Проанализировать</button>
+        </div>
+      </section>
+
+      <section id="image-tab" class="tab">
+        <div class="card">
+          <h2>Анализ изображения</h2>
+          <p>Загрузите баннер, скриншот сайта или фото упаковки.</p>
+          <label class="upload">
+            <input id="image-input" type="file" accept="image/*">
+            <span id="upload-text">Выберите изображение или перетащите его сюда</span>
+            <img id="preview" alt="preview" hidden>
+          </label>
+          <button id="image-btn" class="primary">Проанализировать</button>
+        </div>
+      </section>
+
+      <section id="parse-tab" class="tab">
+        <div class="card">
+          <h2>Парсинг сайта через Chrome</h2>
+          <p>Selenium откроет страницу, сделает скриншот, а ИИ проанализирует сайт.</p>
+          <input id="url-input" placeholder="example.com">
+          <button id="parse-btn" class="primary">Парсить и анализировать</button>
+        </div>
+      </section>
+
+      <section id="history-tab" class="tab">
+        <div class="card">
+          <div class="row">
+            <div>
+              <h2>История запросов</h2>
+              <p>Последние 10 взаимодействий.</p>
+            </div>
+            <button id="clear-history-btn" class="secondary">Очистить</button>
+          </div>
+          <div id="history"></div>
+        </div>
+      </section>
+
+      <section id="results" class="card results" hidden>
+        <div class="row">
+          <h2>Результаты анализа</h2>
+          <button id="close-results" class="secondary">Закрыть</button>
+        </div>
+        <div id="results-content"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="loading" class="loading" style="display:none">
+    <div class="spinner"></div>
+    <p>Анализирую данные...</p>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
